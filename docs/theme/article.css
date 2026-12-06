@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Design A, "Article": the page is typeset like a mathematics paper
+   (amsart title block, numbered small-caps sections, amsplain bibliography),
+   in Computer Modern.
+   ========================================================================== */
+@import url("base.css");
+
+@font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/cmu-serif-roman.woff2") format("woff2"); }
+@font-face { font-family: "CMU Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/cmu-serif-italic.woff2") format("woff2"); }
+@font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/cmu-serif-bold.woff2") format("woff2"); }
+
+:root {
+  --paper: #ffffff;
+  --ink: #161616;
+  --grey: #5e5e5e;
+  --rule: #d6d6d6;
+  --link: #1b3f8f;
+  --measure: 37rem;
+  --menu-height: 3.4rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.25rem/1.55 "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  counter-reset: section;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+/* ---------- Title block ---------- */
+.masthead {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 1.6rem;
+  text-align: center;
+}
+.portrait {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 50%;
+  margin: 0 auto 1.6rem;
+  display: block;
+  filter: grayscale(1) contrast(1.05);
+}
+.name {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin: 0 0 0.7rem;
+}
+.affiliation {
+  font-style: italic;
+  font-size: 1.05rem;
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+}
+.affiliation a { color: inherit; }
+.profiles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  font-size: 1rem;
+}
+
+/* ---------- Menu: a quiet line under the title, kept at the top while reading ---------- */
+.frame { display: contents; }
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+  padding: 0.85rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.035em;
+  font-size: 1.1rem;
+}
+.menu a { color: var(--ink); }
+.menu a[aria-current] { color: var(--link); }
+
+/* ---------- Body text ---------- */
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+main p {
+  text-wrap: pretty;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  margin: 0;
+}
+main p + p { text-indent: 1.5em; }
+
+/* Sections: centred small caps, numbered, as in amsart */
+section { counter-reset: subsection; }
+h2 {
+  counter-increment: section;
+  font-weight: 400;
+  font-size: 1.25rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+  text-align: center;
+  margin: 3.6rem 0 1.4rem;
+}
+h2::before { content: counter(section) ".\2002"; font-variant-caps: normal; }
+h3 {
+  counter-increment: subsection;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 2.2rem 0 0.9rem;
+}
+h3::before { content: counter(section) "." counter(subsection) ".\2002"; }
+
+/* News: dated remarks */
+.news { margin-top: 0.3rem; }
+.news li { margin: 0 0 0.45rem; padding-left: 5rem; text-indent: -5rem; }
+.news time { display: inline-block; width: 5rem; text-indent: 0; font-variant-numeric: oldstyle-nums; color: var(--grey); }
+
+/* ---------- Bibliography, amsplain style ---------- */
+.pub-search {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+}
+.pub-search input {
+  flex: 1;
+  font-size: 1.05rem;
+  font-style: italic;
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+}
+.pub-search input:focus { border-bottom-color: var(--ink); }
+.pub-search output { font-size: 0.95rem; color: var(--grey); white-space: nowrap; }
+
+.pubs { font-size: 1.08rem; line-height: 1.5; }
+.pubs li { position: relative; padding-left: 3.6rem; margin: 0 0 0.7rem; }
+.pubs li[id]::before {
+  content: "[" attr(id) "]";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--grey);
+}
+.pubs li:target { background: #f2f4fa; box-shadow: 0 0 0 0.4rem #f2f4fa; }
+.authors::after { content: ", "; }
+.title { font-style: italic; }
+.title::after { content: ", "; font-style: normal; }
+.venue em { font-style: normal; }
+.venue::after { content: "."; }
+.links a { margin-left: 0.3em; }
+.links a::before { content: "["; }
+.links a::after { content: "]"; }
+.note { display: block; font-size: 0.95rem; color: var(--grey); margin-top: 0.1rem; }
+.note a { font-variant-caps: normal; }
+
+/* ---------- Students ---------- */
+.people li { margin: 0 0 0.85rem; }
+.people .who { font-weight: 400; font-variant-caps: small-caps; letter-spacing: 0.02em; }
+.people .who::after { content: ". "; }
+.people .links a { margin-left: 0.3em; }
+.people .note { margin-top: 0.15rem; }
+
+/* ---------- Teaching and CV ---------- */
+.timeline {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 0.55rem 1.4rem;
+}
+.timeline dt { color: var(--grey); font-variant-numeric: oldstyle-nums; text-align: right; }
+.timeline dd b { font-weight: 400; font-variant-caps: small-caps; letter-spacing: 0.02em; }
+.timeline ul { margin: 0.2rem 0 0.2rem; padding-left: 1.1rem; }
+.timeline li { margin: 0.1rem 0; }
+
+/* ---------- Contact ---------- */
+.contact { text-align: center; }
+.contact p { text-align: center; margin-top: 0.8rem; }
+
+/* ---------- Footer: the date line of an amsart paper ---------- */
+footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem 3rem;
+  font-size: 0.95rem;
+  color: var(--grey);
+}
+footer p { margin: 0; padding-top: 0.6rem; border-top: 1px solid var(--rule); width: 9rem; font-style: italic; white-space: nowrap; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 40rem) {
+  body { font-size: 1.125rem; }
+  .masthead { padding-top: 2.5rem; }
+  .menu { gap: 0 1rem; font-size: 1rem; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .menu a { white-space: nowrap; }
+  main p { text-align: left; }
+  .pubs li { padding-left: 0; }
+  .pubs li[id]::before { position: static; margin-right: 0.4em; }
+  .timeline { grid-template-columns: 1fr; gap: 0; }
+  .timeline dt { text-align: left; margin-top: 0.8rem; }
+  .news li { padding-left: 0; text-indent: 0; }
+  .news time { width: auto; margin-right: 0.5em; }
+}

@@ -1,0 +1,47 @@
+/* Shared rules used by all three designs. Each design imports this file. */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { margin: 0; }
+img { max-width: 100%; height: auto; }
+section { scroll-margin-top: calc(var(--menu-height, 4rem) + 1.25rem); }
+h3[id] { scroll-margin-top: var(--menu-height, 4rem); }
+.pubs li[id] { scroll-margin-top: calc(var(--menu-height, 4rem) + 1rem); }
+
+/* Parts used by a single design only. */
+.tape { display: none; }
+
+/* Superscript stacked over subscript, as in Π^0_1. */
+.ss {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: 0.55em;   /* the box's baseline is the superscript's: raise it */
+  font-size: 0.66em;
+  line-height: 1.02;
+  margin: 0 0.06em 0 0.04em;
+  text-align: left;
+}
+.ss sup, .ss sub { font-size: 1em; vertical-align: baseline; line-height: inherit; }
+
+/* Lists reset */
+.pubs, .people, .news, .profiles { list-style: none; margin: 0; padding: 0; }
+.timeline { margin: 0; }
+.timeline dd { margin: 0; }
+address { font-style: normal; }
+.cv-list { margin: 0; padding-left: 1.2rem; }
+.cv-list li { margin: 0.3rem 0; }
+
+/* Publication search (shown by the script) */
+.pub-search input { font: inherit; }
+.pub-search input::-webkit-search-cancel-button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media print {
+  .menu, .pub-search, .tape { display: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+}

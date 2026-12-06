@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laurent Bienvenu</title>
+<meta name="description" content="Laurent Bienvenu, CNRS researcher at LaBRI, Université de Bordeaux. Algorithmic randomness, Kolmogorov complexity and computability theory.">
+<link rel="icon" href="docs/img/favicon.svg" type="image/svg+xml">
+
+<!--
+  DESIGN. Pick one of the five looks by changing the file name below:
+    docs/theme/article.css    typeset like a mathematics paper
+    docs/theme/bordeaux.css   portrait and menu in a side column
+    docs/theme/tape.css       dark header made of random bits
+    docs/theme/panels.css     dark blue side column, content in blue panels
+    docs/theme/panels-top.css same as panels.css, with the dark blue band at the top
+  Nothing else in this file needs to change when you switch.
+-->
+<link rel="stylesheet" href="docs/theme/panels-top.css">
+<script src="docs/theme/site.js" defer></script>
+</head>
+<body id="top">
+
+<!--
+  HOW TO EDIT
+  This is the only file you need to touch. Papers and pictures live in the
+  docs/ folder next to it (docs/publis for the papers, docs/img).
+
+  To add a paper, copy one <li> block in the right list and change it:
+    <li id="43">                        the label shown on the page, also a link target (#43)
+      <span class="authors">...</span>
+      <span class="title">...</span>
+      <span class="venue"><em>Journal name</em> volume, pages, year</span>
+      <span class="links"><a href="...">arXiv</a> <a href="docs/publis/file.pdf">pdf</a> <a href="https://hal.science/hal-XXXXXXX">HAL</a></span>
+      <span class="note">...</span>     optional, e.g. A preliminary version was published in STACS 2012.
+                                        (for a preprint under submission: Submitted.)
+    </li>
+  Write X<sup>0</sup><sub>1</sub>-style scripts as Π<span class="ss"><sup>0</sup><sub>1</sub></span>
+  to get the superscript stacked over the subscript.
+-->
+
+<div class="frame">
+  <header class="masthead">
+    <div class="tape" aria-hidden="true"></div>
+    <img class="portrait" src="docs/img/portrait.jpg" alt="Laurent Bienvenu" width="170" height="170">
+    <div class="identity">
+      <h1 class="name">Laurent Bienvenu</h1>
+      <p class="affiliation">CNRS researcher at <a href="https://www.labri.fr">LaBRI</a>, Université de Bordeaux</p>
+      <ul class="profiles">
+        <li><a href="https://hal.science/search/index/?q=%22Laurent+Bienvenu%22">HAL</a></li>
+        <li><a href="https://orcid.org/0000-0002-9638-3362">ORCID</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#students">Students</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============================== ABOUT ============================== -->
+<section id="about">
+  <h2>About</h2>
+
+  <div class="about-text">
+  <p>I am a CNRS research scientist (chargé de recherche) at <a href="https://www.labri.fr">LaBRI</a>, the computer science laboratory of the Université de Bordeaux. I am currently deputy head of its Models and Formal Methods department (M2F).</p>
+
+  <p>My main research interests are algorithmic randomness and Kolmogorov complexity, and their connections to computability theory and analysis.</p>
+
+  <p>I am on the editorial boards of the <i>Journal of Mathematical Logic</i>, of <i>Information and Computation</i>, and of the Springer book series <a href="https://www.springer.com/series/8819">Theory and Applications of Computability</a>. If you are thinking of writing a book or survey in computability theory or related areas, maybe we should talk :-)</p>
+  </div>
+
+  <div class="about-news">
+  <h3 id="news">News</h3>
+  <!-- Newest first, dated month/year. Keep only the last twelve months. -->
+  <ul class="news">
+    <li><time datetime="2026-10">10/2026</time> Thaïs Godet starts a PhD at LACL (Université Paris-Est Créteil), co-advised with Julien Cervelle and Emmanuel Rauzy.</li>
+    <li><time datetime="2026-09">09/2026</time> Matthieu Vermeil starts a PhD at LaBRI, co-advised with Joanna Fijalkow and Aliaume Lopez.</li>
+    <li><time datetime="2026-07">07/2026</time> Second edition of the workshop Reasoning, Computation &amp; Languages, Tübingen, co-organized with Jean-Philippe Narboux and the Tübingen Forum for Science and Humanities (Michael Herrmann and Daniel Leube).</li>
+    <li><time datetime="2026-05">05/2026</time> I joined the editorial board of <i>Information and Computation</i>.</li>
+    <li><time datetime="2026-04">04/2026</time> <a href="#41">A Markov-chain characterization of finite-state dimension</a> (with H. Gimbert and S. Pulari) at LATIN 2026, Florianópolis.</li>
+    <li><time datetime="2026-01">01/2026</time> <a href="#42">Bridging computational notions of depth</a> (with C. Porter) accepted in <i>Information and Computation</i>.</li>
+    <li><time datetime="2025-12">12/2025</time> <a href="#40">The Agafonov and Schnorr-Stimm theorems for probabilistic automata</a> (with H. Gimbert and S. Pulari) at FSTTCS 2025, Goa.</li>
+  </ul>
+  </div>
+</section>
+
+<!-- =========================== PUBLICATIONS ========================== -->
+<section id="publications">
+  <h2>Publications</h2>
+
+  <div class="pub-search" hidden>
+    <input type="search" placeholder="Search by title, co-author or venue" aria-label="Search publications">
+    <output aria-live="polite"></output>
+  </div>
+
+  <h3 id="preprints">Preprints</h3>
+  <ol class="pubs">
+    <li id="P3">
+      <span class="authors">L. Bienvenu, N. Greenberg, L. Patey, D. Turetsky</span>
+      <span class="title">Escaping and generics over ideals</span>
+      <span class="venue">Preprint, 2026</span>
+      <span class="links"><a href="https://arxiv.org/abs/2611.06439">arXiv</a> <a href="docs/publis/escaping-generics-ideals.pdf">pdf</a> <a href="https://hal.science/hal-05853044">HAL</a></span>
+      <span class="note">Submitted.</span>
+    </li>
+    <li id="P2">
+      <span class="authors">E. P. Astor, L. Bienvenu, D. D. Dzhafarov, L. Patey, P. Shafer, R. Solomon, L. B. Westrick</span>
+      <span class="title">The weakness of typicality</span>
+      <span class="venue">Preprint, 2026</span>
+      <span class="links"><a href="https://arxiv.org/abs/2609.00884">arXiv</a> <a href="docs/publis/weakness-of-typicality.pdf">pdf</a> <a href="https://hal.science/hal-05820542">HAL</a></span>
+      <span class="note">Submitted.</span>
+    </li>
+    <li id="P1">
+      <span class="authors">L. Bienvenu, S. Cifuentes, H. Gimbert</span>
+      <span class="title">Characterizing normality via automata and random matrix products</span>
+      <span class="venue">Preprint, 2026</span>
+      <span class="links"><a href="https://arxiv.org/abs/2604.12457">arXiv</a> <a href="docs/publis/normality-automata-matrix-products.pdf">pdf</a> <a href="https://hal.science/hal-05588167">HAL</a></span>
+      <span class="note">Submitted.</span>
+    </li>
+  </ol>
+
+  <h3 id="papers">Journal and conference papers</h3>
+  <ol class="pubs">
+    <li id="42">
+      <span class="authors">L. Bienvenu, C. Porter</span>
+      <span class="title">Bridging computational notions of depth</span>
+      <span class="venue"><em>Information and Computation</em> 309, 105420, 2026</span>
+      <span class="links"><a href="https://arxiv.org/abs/2403.04045">arXiv</a> <a href="docs/publis/bridging-depth.pdf">pdf</a> <a href="https://hal.science/hal-04784252">HAL</a></span>
+    </li>
+    <li id="41">
+      <span class="authors">L. Bienvenu, H. Gimbert, S. Pulari</span>
+      <span class="title">A Markov-chain characterization of finite-state dimension and a generalization of Agafonov’s theorem</span>
+      <span class="venue">17th Latin American Theoretical Informatics Symposium (<em>LATIN 2026</em>), Florianópolis, LNCS, 2026</span>
+      <span class="links"><a href="docs/publis/latin2026-finite-state-dimension.pdf">pdf</a> <a href="https://hal.science/hal-05372290">HAL</a></span>
+    </li>
+    <li id="40">
+      <span class="authors">L. Bienvenu, H. Gimbert, S. Pulari</span>
+      <span class="title">The Agafonov and Schnorr-Stimm theorems for probabilistic automata</span>
+      <span class="venue">45th IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (<em>FSTTCS 2025</em>), LIPIcs 360, 2025</span>
+      <span class="links"><a href="https://arxiv.org/abs/2502.12307">arXiv</a> <a href="docs/publis/fsttcs2025-agafonov-schnorr-stimm.pdf">pdf</a> <a href="https://hal.science/hal-05372276">HAL</a></span>
+    </li>
+    <li id="39">
+      <span class="authors">L. Bienvenu, V. Delle Rose, W. Merkle</span>
+      <span class="title">Relativized depth</span>
+      <span class="venue"><em>Theoretical Computer Science</em> 949, 113694, 2023</span>
+      <span class="links"><a href="https://arxiv.org/abs/2112.04451">arXiv</a> <a href="docs/publis/relativized-depth.pdf">pdf</a> <a href="https://hal.science/hal-04294555">HAL</a></span>
+    </li>
+    <li id="38">
+      <span class="authors">L. Bienvenu, V. Delle Rose, T. Steifer</span>
+      <span class="title">Probabilistic vs deterministic gamblers</span>
+      <span class="venue">39th International Symposium on Theoretical Aspects of Computer Science (<em>STACS 2022</em>), LIPIcs 219, 2022</span>
+      <span class="links"><a href="docs/publis/stacs2022-gamblers.pdf">pdf</a> <a href="https://hal.science/hal-03788054">HAL</a></span>
+    </li>
+    <li id="37">
+      <span class="authors">L. Bienvenu, B. Csima, M. Harrison-Trainor</span>
+      <span class="title">Some questions of uniformity in algorithmic randomness</span>
+      <span class="venue"><em>Journal of Symbolic Logic</em> 86(4), pp. 1612–1631, 2021</span>
+      <span class="links"><a href="https://arxiv.org/abs/2111.01472">arXiv</a> <a href="docs/publis/uniformity-algorithmic-randomness.pdf">pdf</a> <a href="https://hal.science/hal-03408683">HAL</a></span>
+    </li>
+    <li id="36">
+      <span class="authors">L. Bienvenu, N. Greenberg, B. Monin</span>
+      <span class="title">Bad oracles in higher computability and randomness</span>
+      <span class="venue"><em>Israel Journal of Mathematics</em> 241, pp. 229–276, 2021</span>
+      <span class="links"><a href="https://arxiv.org/abs/1912.00807">arXiv</a> <a href="docs/publis/bad-oracles.pdf">pdf</a> <a href="https://hal.science/hal-05896007">HAL</a></span>
+    </li>
+    <li id="35">
+      <span class="authors">L. Bienvenu, B. Csima, M. Harrison-Trainor</span>
+      <span class="title">Optimal bounds for single-source Kolmogorov extractors</span>
+      <span class="venue"><em>Transactions of the American Mathematical Society</em> 373, pp. 1983–2006, 2020</span>
+      <span class="links"><a href="https://arxiv.org/abs/1806.05936">arXiv</a> <a href="docs/publis/kolmogorov-extractors.pdf">pdf</a> <a href="https://hal.science/hal-02392727">HAL</a></span>
+    </li>
+    <li id="34">
+      <span class="authors">L. Bienvenu, R. Downey</span>
+      <span class="title">On low for speed oracles</span>
+      <span class="venue"><em>Journal of Computer and System Sciences</em> 108, pp. 49–63, 2020</span>
+      <span class="links"><a href="https://arxiv.org/abs/1712.09710">arXiv</a> <a href="docs/publis/low-for-speed.pdf">pdf</a> <a href="https://hal.science/hal-02377935">HAL</a></span>
+      <span class="note">A preliminary version was published in STACS 2018.</span>
+    </li>
+    <li id="33">
+      <span class="authors">L. Bienvenu, C. Porter</span>
+      <span class="title">On the interplay between effective notions of randomness and genericity</span>
+      <span class="venue"><em>Journal of Symbolic Logic</em> 84(1), pp. 393–407, 2019</span>
+      <span class="links"><a href="https://arxiv.org/abs/1804.09774">arXiv</a> <a href="docs/publis/randomness-genericity.pdf">pdf</a> <a href="https://hal.science/hal-03019092">HAL</a></span>
+    </li>
+    <li id="32">
+      <span class="authors">L. Bienvenu, S. Figueira, B. Monin, A. Shen</span>
+      <span class="title">Algorithmic identification of probabilities is hard</span>
+      <span class="venue"><em>Journal of Computer and System Sciences</em> 95, pp. 98–108, 2018</span>
+      <span class="links"><a href="https://arxiv.org/abs/1405.5139">arXiv</a> <a href="docs/publis/identification-probabilities.pdf">pdf</a> <a href="https://hal.science/lirmm-01803441">HAL</a></span>
+      <span class="note">A preliminary version was published in ALT 2014.</span>
+    </li>
+    <li id="31">
+      <span class="authors">L. Bienvenu, N. Greenberg, B. Monin</span>
+      <span class="title">Continuous higher randomness</span>
+      <span class="venue"><em>Journal of Mathematical Logic</em> 17(1), 1750004, 2017</span>
+      <span class="links"><a href="https://arxiv.org/abs/1503.04884">arXiv</a> <a href="docs/publis/continuous-higher-randomness.pdf">pdf</a> <a href="https://hal.science/hal-05896008">HAL</a></span>
+    </li>
+    <li id="30">
+      <span class="authors">L. Bienvenu, L. Patey, P. Shafer</span>
+      <span class="title">On the logical strengths of partial solutions to mathematical problems</span>
+      <span class="venue"><em>Transactions of the London Mathematical Society</em> 4(1), pp. 30–71, 2017</span>
+      <span class="links"><a href="https://arxiv.org/abs/1411.5874">arXiv</a> <a href="docs/publis/partial-solutions.pdf">pdf</a> <a href="https://hal.science/hal-01888542">HAL</a></span>
+    </li>
+    <li id="29">
+      <span class="authors">L. Bienvenu, L. Patey</span>
+      <span class="title">Diagonally non-computable functions and fireworks</span>
+      <span class="venue"><em>Information and Computation</em> 253, pp. 64–77, 2017</span>
+      <span class="links"><a href="https://arxiv.org/abs/1411.6846">arXiv</a> <a href="docs/publis/dnc-fireworks.pdf">pdf</a> <a href="https://hal.science/lirmm-01693182">HAL</a></span>
+    </li>
+    <li id="28">
+      <span class="authors">L. Bienvenu, R. Hölzl, C. Porter, P. Shafer</span>
+      <span class="title">Randomness and semimeasures</span>
+      <span class="venue"><em>Notre Dame Journal of Formal Logic</em> 58(3), pp. 301–328, 2017</span>
+      <span class="links"><a href="https://arxiv.org/abs/1310.5133">arXiv</a> <a href="docs/publis/randomness-semimeasures.pdf">pdf</a> <a href="https://hal.science/hal-05896011">HAL</a></span>
+    </li>
+    <li id="27">
+      <span class="authors">L. Bienvenu, M. Hoyrup, A. Shen</span>
+      <span class="title">Layerwise computability and image randomness</span>
+      <span class="venue"><em>Theory of Computing Systems</em> 61(4), pp. 1353–1375, 2017</span>
+      <span class="links"><a href="docs/publis/layerwise-computability.pdf">pdf</a> <a href="https://hal.science/hal-01650910">HAL</a></span>
+    </li>
+    <li id="26">
+      <span class="authors">L. Bienvenu, R. Kuyper</span>
+      <span class="title">Parallel and serial jumps of weak weak König’s lemma</span>
+      <span class="venue"><em>Computability and Complexity: Essays Dedicated to Rodney G. Downey on the Occasion of His 60th Birthday</em>, LNCS 10010, pp. 201–217, 2017</span>
+      <span class="links"><a href="docs/publis/wwkl-jumps.pdf">pdf</a> <a href="https://hal.science/hal-01451088">HAL</a></span>
+    </li>
+    <li id="25">
+      <span class="authors">L. Bienvenu, D. Desfontaines, A. Shen</span>
+      <span class="title">Generic algorithms for halting problem and optimal machines revisited</span>
+      <span class="venue"><em>Logical Methods in Computer Science</em> 12(2), 2016</span>
+      <span class="links"><a href="https://arxiv.org/abs/1505.00731">arXiv</a> <a href="docs/publis/generic-algorithms-halting.pdf">pdf</a> <a href="https://hal.science/lirmm-01486494">HAL</a></span>
+      <span class="note">A preliminary version was published in ICALP 2015.</span>
+    </li>
+    <li id="24">
+      <span class="authors">L. Bienvenu, C. Porter</span>
+      <span class="title">Deep Π<span class="ss"><sup>0</sup><sub>1</sub></span> classes</span>
+      <span class="venue"><em>Bulletin of Symbolic Logic</em> 22(2), pp. 249–286, 2016</span>
+      <span class="links"><a href="https://arxiv.org/abs/1403.0450">arXiv</a> <a href="docs/publis/deep-pi01-classes.pdf">pdf</a> <a href="https://hal.science/hal-05896014">HAL</a></span>
+    </li>
+    <li id="23">
+      <span class="authors">L. Bienvenu, N. Greenberg, A. Kučera, A. Nies, D. Turetsky</span>
+      <span class="title">Coherent randomness tests and computing the K-trivial sets</span>
+      <span class="venue"><em>Journal of the European Mathematical Society</em> 18(4), pp. 773–812, 2016</span>
+      <span class="links"><a href="docs/publis/coherent-randomness-k-trivial.pdf">pdf</a> <a href="https://hal.science/hal-03019538">HAL</a></span>
+    </li>
+    <li id="22">
+      <span class="authors">L. Bienvenu, R. Downey, W. Merkle, A. Nies</span>
+      <span class="title">Solovay functions and their applications in algorithmic randomness</span>
+      <span class="venue"><em>Journal of Computer and System Sciences</em> 81(8), pp. 1575–1591, 2015</span>
+      <span class="links"><a href="https://arxiv.org/abs/1603.08351">arXiv</a> <a href="docs/publis/solovay-functions-applications.pdf">pdf</a> <a href="https://hal.science/hal-05896018">HAL</a></span>
+      <span class="note">Preliminary versions were published in STACS 2009 and STACS 2011. The arXiv version corrects an error in item (ii) of the abstract of the journal version.</span>
+    </li>
+    <li id="21">
+      <span class="authors">K. Allen, L. Bienvenu, T. Slaman</span>
+      <span class="title">On zeros of Martin-Löf random Brownian motion</span>
+      <span class="venue"><em>Journal of Logic and Analysis</em> 6(9), pp. 1–34, 2014</span>
+      <span class="links"><a href="http://www.logicandanalysis.com/index.php/jla/article/view/222/101">journal</a> <a href="docs/publis/brownian-zeros.pdf">pdf</a> <a href="https://hal.science/hal-05896021">HAL</a></span>
+    </li>
+    <li id="20">
+      <span class="authors">L. Bienvenu, R. Hölzl, J. Miller, A. Nies</span>
+      <span class="title">Denjoy, Demuth and density</span>
+      <span class="venue"><em>Journal of Mathematical Logic</em> 14, 2014</span>
+      <span class="links"><a href="https://arxiv.org/abs/1308.6402">arXiv</a> <a href="docs/publis/denjoy-demuth-density.pdf">pdf</a> <a href="https://hal.science/hal-00626275">HAL</a></span>
+      <span class="note">A preliminary version was published in STACS 2012.</span>
+    </li>
+    <li id="19">
+      <span class="authors">L. Bienvenu, A. Romashchenko, A. Shen, A. Taveneaux, S. Vermeeren</span>
+      <span class="title">The axiomatic power of Kolmogorov complexity</span>
+      <span class="venue"><em>Annals of Pure and Applied Logic</em> 165(9), pp. 1380–1402, 2014</span>
+      <span class="links"><a href="https://arxiv.org/abs/1301.3392">arXiv</a> <a href="docs/publis/axiomatic-power.pdf">pdf</a> <a href="https://hal.science/hal-01165098">HAL</a></span>
+    </li>
+    <li id="18">
+      <span class="authors">L. Bienvenu, R. Downey, N. Greenberg, A. Nies, D. Turetsky</span>
+      <span class="title">Characterizing lowness for Demuth randomness</span>
+      <span class="venue"><em>Journal of Symbolic Logic</em> 79, pp. 526–560, 2014</span>
+      <span class="links"><a href="docs/publis/lowness-demuth-randomness.pdf">pdf</a> <a href="https://hal.science/hal-05896022">HAL</a></span>
+    </li>
+    <li id="17">
+      <span class="authors">L. Bienvenu, N. Greenberg, A. Kučera, J. Miller, A. Nies, D. Turetsky</span>
+      <span class="title">Joining non-low c.e. sets with diagonally non-computable functions</span>
+      <span class="venue"><em>Journal of Logic and Computation</em> 23(6), pp. 1183–1194, 2013</span>
+      <span class="links"><a href="docs/publis/joining-non-low-ce-dnc.pdf">pdf</a> <a href="https://hal.science/hal-05896026">HAL</a></span>
+    </li>
+    <li id="16">
+      <span class="authors">L. Bienvenu, A. Day, R. Hölzl</span>
+      <span class="title">From bi-immunity to absolute undecidability</span>
+      <span class="venue"><em>Journal of Symbolic Logic</em> 78(4), pp. 1218–1228, 2013</span>
+      <span class="links"><a href="docs/publis/absolute_undecidability.pdf">pdf</a> <a href="https://hal.science/hal-00743008">HAL</a></span>
+    </li>
+    <li id="15">
+      <span class="authors">L. Bienvenu, C. Porter</span>
+      <span class="title">Strong reductions in effective randomness</span>
+      <span class="venue"><em>Theoretical Computer Science</em> 459, pp. 55–68, 2012</span>
+      <span class="links"><a href="docs/publis/strong-reductions.pdf">pdf</a> <a href="https://hal.science/hal-00630308">HAL</a></span>
+    </li>
+    <li id="14">
+      <span class="authors">L. Bienvenu, A. Day, M. Hoyrup, I. Mezhirov, A. Shen</span>
+      <span class="title">A constructive version of Birkhoff’s ergodic theorem for Martin-Löf random points</span>
+      <span class="venue"><em>Information and Computation</em> 210, pp. 21–30, 2012</span>
+      <span class="links"><a href="docs/publis/constructive-birkhoff-ergodic-theorem.pdf">pdf</a> <a href="https://hal.science/hal-00643629">HAL</a></span>
+      <span class="note">A preliminary version was published in CiE 2010.</span>
+    </li>
+    <li id="13">
+      <span class="authors">L. Bienvenu, F. Stephan, J. Teutsch</span>
+      <span class="title">How powerful are integer-valued martingales?</span>
+      <span class="venue"><em>Theory of Computing Systems</em> 51(3), pp. 330–351, 2012</span>
+      <span class="links"><a href="docs/publis/integer-valued-martingales-submitted.pdf">pdf</a> <a href="https://hal.science/hal-05896029">HAL</a></span>
+      <span class="note">A preliminary version was published in CiE 2010.</span>
+    </li>
+    <li id="12">
+      <span class="authors">L. Bienvenu, R. Hölzl, T. Kräling, W. Merkle</span>
+      <span class="title">Separations of non-monotonic randomness notions</span>
+      <span class="venue"><em>Journal of Logic and Computation</em> 22(4), pp. 701–715, 2012</span>
+      <span class="links"><a href="docs/publis/nonmonotonic-separations.pdf">pdf</a> <a href="https://hal.science/hal-00403921">HAL</a></span>
+      <span class="note">A preliminary version was published in CCA 2009.</span>
+    </li>
+    <li id="11">
+      <span class="authors">L. Bienvenu, J. Miller</span>
+      <span class="title">Randomness and lowness notions via open covers</span>
+      <span class="venue"><em>Annals of Pure and Applied Logic</em> 163(5), pp. 506–518, 2012</span>
+      <span class="links"><a href="docs/publis/randomness-lowness-open-covers.pdf">pdf</a> <a href="https://hal.science/hal-05896321">HAL</a></span>
+    </li>
+    <li id="10">
+      <span class="authors">L. Bienvenu, B. Monin</span>
+      <span class="title">von Neumann’s biased coin revisited</span>
+      <span class="venue">27th ACM/IEEE Symposium on Logic in Computer Science (<em>LICS 2012</em>), pp. 145–154, 2012</span>
+      <span class="links"><a href="docs/publis/biased-coin.pdf">pdf</a> <a href="https://hal.science/hal-01397207">HAL</a></span>
+    </li>
+    <li id="9">
+      <span class="authors">L. Bienvenu, P. Gács, M. Hoyrup, C. Rojas, A. Shen</span>
+      <span class="title">Algorithmic tests and randomness with respect to a class of measures</span>
+      <span class="venue"><em>Proceedings of the Steklov Institute of Mathematics</em> 274, pp. 41–102, 2011</span>
+      <span class="links"><a href="docs/publis/algorithmic-tests-class-measures-en.pdf">pdf</a> <a href="https://hal.science/hal-00644785">HAL</a></span>
+    </li>
+    <li id="8">
+      <span class="authors">L. Bienvenu, An. A. Muchnik, A. Shen, N. Vereshchagin</span>
+      <span class="title">Limit complexities revisited</span>
+      <span class="venue"><em>Theory of Computing Systems</em> 47(3), pp. 720–736, 2010</span>
+      <span class="links"><a href="docs/publis/limit-complexities-revisited.pdf">pdf</a> <a href="https://hal.science/hal-00218279">HAL</a></span>
+      <span class="note">A preliminary version was published in STACS 2008.</span>
+    </li>
+    <li id="7">
+      <span class="authors">L. Bienvenu</span>
+      <span class="title">Kolmogorov-Loveland stochasticity and Kolmogorov complexity</span>
+      <span class="venue"><em>Theory of Computing Systems</em> 46(3), pp. 598–617, 2010</span>
+      <span class="links"><a href="docs/publis/KL_stochasticity_ToCS.pdf">pdf</a> <a href="https://hal.science/hal-05896324">HAL</a></span>
+      <span class="note">A preliminary version was published in STACS 2007.</span>
+    </li>
+    <li id="6">
+      <span class="authors">L. Bienvenu, D. Doty, F. Stephan</span>
+      <span class="title">Constructive dimension and Turing degrees</span>
+      <span class="venue"><em>Theory of Computing Systems</em> 45(4), pp. 740–755, 2009</span>
+      <span class="links"><a href="docs/publis/constructive-dimension-turing-degrees.pdf">pdf</a> <a href="https://hal.science/hal-05896326">HAL</a></span>
+      <span class="note">A preliminary version was published in CiE 2007. That version contains an error, corrected here (the claim that we can do wtt reductions is false).</span>
+    </li>
+    <li id="5">
+      <span class="authors">L. Bienvenu, W. Merkle</span>
+      <span class="title">Constructive equivalence relations on computable probability measures</span>
+      <span class="venue"><em>Annals of Pure and Applied Logic</em> 160, pp. 238–254, 2009</span>
+      <span class="links"><a href="docs/publis/constructive-equivalence-preprint.pdf">pdf</a> <a href="https://hal.science/hal-05896327">HAL</a></span>
+      <span class="note">Preliminary versions were published in CSR 2006 and CCA 2006.</span>
+    </li>
+    <li id="4">
+      <span class="authors">L. Bienvenu, W. Merkle, A. Shen</span>
+      <span class="title">A simple proof of the Miller-Yu theorem</span>
+      <span class="venue"><em>Fundamenta Informaticae</em> 83(1-2), pp. 21–24, 2008</span>
+      <span class="links"><a href="docs/publis/miller-yu.pdf">pdf</a> <a href="https://hal.science/hal-05896330">HAL</a></span>
+    </li>
+    <li id="3">
+      <span class="authors">L. Bienvenu, A. Romashchenko, A. Shen</span>
+      <span class="title">Sparse sets</span>
+      <span class="venue">1st Symposium on Cellular Automata, Journées Automates Cellulaires (<em>JAC 2008</em>), MCCME Publishing House, pp. 18–28, Moscow, 2008</span>
+      <span class="links"><a href="docs/publis/sparse-sets.pdf">pdf</a> <a href="https://hal.science/hal-00274010">HAL</a></span>
+    </li>
+    <li id="2">
+      <span class="authors">L. Bienvenu, W. Merkle</span>
+      <span class="title">Reconciling data compression and Kolmogorov complexity</span>
+      <span class="venue">34th International Colloquium on Automata, Languages and Programming (<em>ICALP 2007</em>), LNCS 4596, pp. 643–654, 2007</span>
+      <span class="links"><a href="docs/publis/reconciling-compression.pdf">pdf</a></span>
+    </li>
+    <li id="1">
+      <span class="authors">L. Bienvenu, M. Sablik</span>
+      <span class="title">The dynamics of cellular automata in shift-invariant topologies</span>
+      <span class="venue">11th International Conference on Developments in Language Theory (<em>DLT 2007</em>), LNCS 4588, pp. 84–95, 2007</span>
+      <span class="links"><a href="docs/publis/cellular-shift-invariant.pdf">pdf</a></span>
+    </li>
+  </ol>
+
+  <h3 id="surveys">Surveys</h3>
+  <ol class="pubs">
+    <li id="S4">
+      <span class="authors">L. Bienvenu, A. Shen</span>
+      <span class="title">K-trivial, K-low and MLR-low sequences: a tutorial</span>
+      <span class="venue"><em>Fields of Logic and Computation II: Essays Dedicated to Yuri Gurevich</em>, LNCS 9300, pp. 1–23, 2015</span>
+      <span class="links"><a href="docs/publis/k-trivial-tutorial.pdf">pdf</a> <a href="https://hal.science/lirmm-01233787">HAL</a></span>
+    </li>
+    <li id="S3">
+      <span class="authors">L. Bienvenu, A. Shen</span>
+      <span class="title">Random semicomputable reals revisited</span>
+      <span class="venue"><em>Computation, Physics and Beyond</em>, LNCS 7160, pp. 31–45, 2012</span>
+      <span class="links"><a href="docs/publis/random-semicomputable-reals.pdf">pdf</a> <a href="https://hal.science/lirmm-00845796">HAL</a></span>
+    </li>
+    <li id="S2">
+      <span class="authors">L. Bienvenu, M. Hoyrup</span>
+      <span class="title" lang="fr">Une brève introduction à la théorie effective de l’aléatoire</span>
+      <span class="venue"><em>Gazette des mathématiciens</em> 123, Société Mathématique de France, January 2010</span>
+      <span class="links"><a href="docs/publis/introduction-aleatoire.pdf">pdf</a> <a href="https://hal.science/inria-00449022">HAL</a></span>
+    </li>
+    <li id="S1">
+      <span class="authors">L. Bienvenu, G. Shafer, A. Shen</span>
+      <span class="title">On the history of martingales in the study of randomness</span>
+      <span class="venue"><em>Electronic Journal for History of Probability and Statistics</em> 5(1), June 2009</span>
+      <span class="links"><a href="docs/publis/history-martingales.pdf">pdf</a> <a href="https://hal.science/hal-05896333">HAL</a></span>
+    </li>
+  </ol>
+
+  <h3 id="thesis">PhD thesis</h3>
+  <ol class="pubs">
+    <li id="PhD">
+      <span class="authors">L. Bienvenu</span>
+      <span class="title">Game-theoretic characterizations of randomness: unpredictability and stochasticity</span>
+      <span class="venue">PhD dissertation, <em>Université de Provence</em> (Aix-Marseille 1), April 2008</span>
+      <span class="links"><a href="docs/publis/phd-thesis.pdf">pdf</a> <a href="https://hal.science/tel-00332425">HAL</a></span>
+      <span class="note">Winner of the <a href="http://www.specif.org/prix-these/historique.html">Gilles Kahn thesis prize 2008</a>.</span>
+    </li>
+  </ol>
+
+</section>
+
+<!-- ============================= STUDENTS ============================ -->
+<section id="students">
+  <h2>Students</h2>
+  <p>Here are the bright young people I am, or have been, fortunate to work with.</p>
+
+  <h3>Current PhD students</h3>
+  <ul class="people">
+    <li>
+      <span class="who">Matthieu Vermeil</span>
+      <span class="detail">LaBRI, since 2026, co-advised with Joanna Fijalkow and Aliaume Lopez. Topic: algebra and oligomorphic structures.</span>
+    </li>
+    <li>
+      <span class="who">Thaïs Godet</span>
+      <span class="detail">LACL, Université Paris-Est Créteil, since 2026, co-advised with Julien Cervelle and Emmanuel Rauzy. Topic: Kolmogorov complexity and numbered algebraic structures.</span>
+    </li>
+  </ul>
+
+  <h3>Former PhD students</h3>
+  <ul class="people">
+    <li>
+      <span class="who"><a href="https://ludovicpatey.com/">Ludovic Patey</a></span>
+      <span class="detail">Université Paris 7, 2013–2016, co-advised by Hugo Herbelin. Now a CNRS researcher in the logic team of IMJ-PRG, Paris.</span>
+      <span class="links"><a href="http://ludovicpatey.com/media/research/phd-thesis.pdf">thesis</a></span>
+      <span class="note">Ludovic’s thesis received the second prize of the Gilles Kahn award of the Société Informatique de France, the Thiessé de Rosemont / Demassieux prize of the Chancellerie des Universités de Paris, and the Sacks Prize of the Association for Symbolic Logic.</span>
+    </li>
+    <li>
+      <span class="who"><a href="https://www.linkedin.com/in/benoit-monin-5a14942/">Benoit Monin</a></span>
+      <span class="detail">Université Paris 7, 2011–2014, co-advised (though not officially) by Noam Greenberg. Was then a maître de conférences (associate professor) at LACL, Université Paris-Est Créteil. Now a software development engineer at Criteo, Paris.</span>
+      <span class="links"><a href="https://www.lacl.fr/~benoit.monin/ressources/misc/Thesis_report_benoit_monin_v1.9.pdf">thesis</a></span>
+    </li>
+    <li>
+      <span class="who"><a href="https://fr.linkedin.com/in/antoine-taveneaux-0a545ab2">Antoine Taveneaux</a></span>
+      <span class="detail">Université Paris 7, 2010–2013, co-advised by Sophie Laplante. Now working for Société Générale.</span>
+      <span class="links"><a href="http://calculabilite.fr/antoine/these.pdf">thesis (in French)</a></span>
+    </li>
+  </ul>
+
+  <h3>Postdocs</h3>
+  <ul class="people">
+    <li><span class="who">Ivan Titov</span><span class="detail">LaBRI, 2025–2026, funded by the ANR project FLITTLA.</span></li>
+    <li><span class="who">Subin Pulari</span><span class="detail">LaBRI, 2024–2025, CNRS postdoctoral fellowship.</span></li>
+    <li><span class="who">Christopher Porter</span><span class="detail">LIAFA, Paris, 2011–2013, NSF fellowship.</span></li>
+    <li><span class="who">Paul Shafer</span><span class="detail">LIAFA, Paris, 2011–2012, FSMP fellowship.</span></li>
+    <li><span class="who">Rupert Hölzl</span><span class="detail">LIAFA, Paris, 2011–2012, Feodor Lynen fellowship.</span></li>
+  </ul>
+
+  <h3>Interns</h3>
+  <ul class="people">
+    <li><span class="who">Marc Chouraqui</span><span class="detail">Master’s internship, 2023.</span></li>
+    <li><span class="who">Moana Jubert</span><span class="detail">Master’s internship, 2021, co-advised with Andrei Romashchenko.</span></li>
+    <li><span class="who">Loïc Gassmann</span><span class="detail">Undergraduate internship (ENS Rennes), 2021.</span></li>
+    <li><span class="who">Paul-Elliott Anglès d’Auriac</span><span class="detail">Master’s internship, 2016, co-advised with Alexander Shen.</span></li>
+    <li><span class="who"><a href="https://desfontain.es/">Damien Desfontaines</a></span><span class="detail">Master’s internship, Moscow, 2014, co-advised with Alexander Shen.</span></li>
+  </ul>
+</section>
+
+<!-- ================================ CV =============================== -->
+<section id="cv">
+  <h2>Curriculum vitae</h2>
+
+  <h3>Positions</h3>
+  <dl class="timeline">
+    <dt>Since 2009</dt>
+    <dd>Chargé de recherche CNRS at LaBRI, Université de Bordeaux (since 2018); LIRMM, Université de Montpellier (2016–2018); LIAFA, Université Paris 7 (2009–2013 and 2014–2016); UMI J.-V. Poncelet, Moscow (2013–2014)</dd>
+
+    <dt>2008–2009</dt>
+    <dd>Postdoctoral researcher at the Universität Heidelberg, Germany, working with Wolfgang Merkle</dd>
+
+    <dt>2008</dt>
+    <dd>Postdoctoral researcher at Victoria University of Wellington, New Zealand, working with Rod Downey</dd>
+  </dl>
+
+  <h3>Education</h3>
+  <dl class="timeline">
+    <dt>2025</dt>
+    <dd>Habilitation à diriger des recherches, Université de Bordeaux: <i>Aspects probabilistes de la théorie de la calculabilité</i></dd>
+
+    <dt>2005–2008</dt>
+    <dd>PhD in computer science, LIF, Université de Provence, Marseille. Advisors: Bruno Durand and Alexander Shen</dd>
+
+    <dt>2004–2005</dt>
+    <dd>Master 2 in mathematical logic and foundations of computer science, Université Paris 7</dd>
+
+    <dt>2003–2004</dt>
+    <dd>Agrégation de mathématiques, prepared at the ENS Lyon</dd>
+
+    <dt>2002–2003</dt>
+    <dd>Maîtrise in computer science, University of Toronto, Canada (exchange program)</dd>
+
+    <dt>2001–2002</dt>
+    <dd>Licence in computer science, École Normale Supérieure de Lyon</dd>
+
+    <dt>1999–2001</dt>
+    <dd>Classes préparatoires MPSI and MP*, Lycée Montaigne, Bordeaux</dd>
+  </dl>
+
+  <h3>Long research stays</h3>
+  <dl class="timeline">
+    <dt>2023–2024</dt>
+    <dd>One year at the Japanese-French Laboratory for Informatics (JFLI) and visiting scholar at Meiji University, Tokyo</dd>
+
+    <dt>2017–2018</dt>
+    <dd>One year at the University of Waterloo, Canada</dd>
+  </dl>
+
+  <h3>Responsibilities</h3>
+  <ul class="cv-list">
+    <li>Head of the Models and Formal Methods department (M2F) of LaBRI, about 40 permanent members (January to August 2026), then deputy head</li>
+    <li>Elected member of the LaBRI laboratory council (2021–2026)</li>
+    <li>Head of the Logic and Foundations of Computing team (LX) of LaBRI, about 10 permanent members (2020–2025)</li>
+    <li>Expert reviewer for the Marie Skłodowska-Curie postdoctoral fellowships, Horizon Europe (2021–2025)</li>
+    <li>Co-founder, with Grégory Lafitte, then head of the working group Calculabilités of the GDR IFM (2016–2018)</li>
+  </ul>
+
+  <h3>Editorial work</h3>
+  <ul class="cv-list">
+    <li>Editorial board of <i>Information and Computation</i> (since 2026)</li>
+    <li>Editorial board of the <i>Journal of Mathematical Logic</i> (since 2022)</li>
+    <li>Editorial board of the Springer book series <i>Theory and Applications of Computability</i> (since 2016)</li>
+    <li><i>Bulletin of Symbolic Logic</i>: editorial board (2014–2017), then editor-in-chief (2018–2022)</li>
+  </ul>
+
+  <h3>Committees</h3>
+  <ul class="cv-list">
+    <li>Program committee co-chair of STACS 2028</li>
+    <li>Program committee of Logic Colloquium 2027</li>
+    <li>Program committee co-chair of STACS 2027</li>
+    <li>Steering committee of the conference Computability, Complexity and Randomness: member since 2010, chair since 2025</li>
+    <li>Program committee of Computability in Europe 2025</li>
+    <li>Program committee of MFCS 2023</li>
+    <li>Program committee of STACS 2020</li>
+    <li>Steering committee of the conference series Computability in Europe, 2012–2016</li>
+    <li>Program committee co-chair of Computability in Europe 2015</li>
+    <li>Program committee of Computability in Europe 2014</li>
+    <li>Program committee of Computability in Europe 2013</li>
+  </ul>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+    <address>
+      LaBRI, Université de Bordeaux<br>
+      351, cours de la Libération<br>
+      33405 Talence Cedex, France
+    </address>
+    <p>
+      <!-- The address is assembled by the script so that spam robots cannot read it. -->
+      <a class="email" data-user="laurent.bienvenu" data-domain="labri.fr" href="#contact">laurent.bienvenu (at) labri.fr</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Last updated December 2026</p>
+</footer>
+
+</body>
+</html>

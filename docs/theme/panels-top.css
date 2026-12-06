@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Design E, "Panels, top band": the same as design D (panels.css, which this
+   file loads first, so keep both files), but the portrait, name and menu sit
+   in a dark blue band across the top of the page instead of a side column.
+   ========================================================================== */
+@import url("panels.css");
+
+:root {
+  --wrap: 64rem;
+  --gutter: max(1.5rem, calc((100% - var(--wrap)) / 2));
+  --menu-height: 3.3rem;
+}
+
+body { display: block; }
+.frame { display: contents; }
+
+/* Band: portrait on the left, name and links beside it */
+.masthead {
+  background: var(--night);
+  color: var(--on-night);
+  padding: 2.6rem var(--gutter) 2.2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.9rem;
+  align-items: center;
+}
+.portrait { width: 116px; height: 116px; margin: 0; }
+.name { font-size: 2.5rem; margin-bottom: 0.45rem; }
+.affiliation { margin-bottom: 0.6rem; font-size: 0.95rem; }
+
+/* Menu: a row under the band, kept at the top while scrolling */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0 var(--gutter);
+  border-top: 1px solid #2e3d58;
+  background: var(--night);
+  flex-direction: row;
+  gap: 2.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 1.02rem;
+  line-height: 3.2rem;
+}
+.menu a { white-space: nowrap; }
+
+/* Content: one column of panels under the band, with the same left and
+   right edges as the menu text (both use --gutter) */
+main {
+  grid-column: auto;
+  max-width: none;
+  margin: 0;
+  padding: 2.2rem var(--gutter) 1.6rem;
+}
+footer {
+  grid-column: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--gutter) 2rem;
+}
+
+h3[id] { scroll-margin-top: calc(var(--menu-height) + 1.2rem); }
+
+@media (max-width: 40rem) {
+  .masthead { padding: 1.8rem 1.25rem 1.5rem; column-gap: 1.1rem; }
+  .portrait { width: 84px; height: 84px; }
+  .name { font-size: 1.7rem; }
+  .menu { padding: 0 1.25rem; gap: 1.2rem; line-height: 2.8rem; }
+  main { padding: 1rem 1.25rem; }
+  footer { padding: 0 1.25rem 1.5rem; }
+}
+@media (max-width: 26rem) {
+  .masthead { grid-template-columns: 1fr; }
+  .portrait { margin-bottom: 0.9rem; }
+}

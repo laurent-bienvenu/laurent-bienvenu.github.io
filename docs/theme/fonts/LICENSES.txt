@@ -1,0 +1,3 @@
+All fonts in this folder are distributed under the SIL Open Font License 1.1.
+Computer Modern Unicode (CMU Serif): Andrey V. Panov, from the 'computer-modern' npm package.
+Schibsted Grotesk, Space Mono, Newsreader, Inconsolata, IBM Plex Sans: from Fontsource (fontsource.org).

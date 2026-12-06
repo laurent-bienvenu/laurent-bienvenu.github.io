@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Design C, "Tape": the header is a strip of random bits, freshly drawn on
+   every visit (moving the pointer over it redraws the bits underneath).
+   Space Mono for the name and headings, Newsreader for reading.
+   ========================================================================== */
+@import url("base.css");
+
+@font-face { font-family: "Space Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/space-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/space-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("fonts/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap;
+  src: url("fonts/newsreader-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap;
+  src: url("fonts/newsreader-latin-ext-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --night: #151411;         /* matches the background of the portrait */
+  --bits: #36342e;
+  --signal: #8eabff;        /* bits under the pointer, current menu item */
+  --paper: #ffffff;
+  --ink: #1c1b18;
+  --muted: #6d6a62;
+  --hairline: #e7e4dd;
+  --link: #2747b0;
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --menu-height: 3rem;
+  --gutter: max(1.5rem, calc((100vw - 42rem) / 2 + 1.5rem));
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.2rem/1.6 var(--serif);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: rgba(39, 71, 176, 0.35); }
+a:hover { text-decoration-color: currentColor; }
+
+/* ---------- Header made of bits ---------- */
+.frame { display: contents; }
+.masthead {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: #f1eee6;
+  min-height: 25rem;
+  padding: 6rem 1.5rem 3.2rem var(--gutter);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: end;
+  gap: 2.5rem;
+}
+.tape {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  --bit-size: 13px;
+  --bit-leading: 1.5;
+  --bit-color: var(--bits);
+  --bit-hot: var(--signal);
+  --bit-font: "Space Mono", monospace;
+}
+.tape canvas { display: block; }
+.identity, .portrait { z-index: 1; }
+
+/* The name sits on a cleared stretch of tape */
+.identity {
+  position: relative;
+  justify-self: start;
+  background: var(--night);
+  padding: 1.3rem 1.8rem 1.4rem;
+  margin-left: -1.8rem;
+  box-shadow: 0 0 0 1px rgba(241, 238, 230, 0.06);
+}
+.name {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5.6vw, 4.1rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.9rem;
+}
+.affiliation { margin: 0 0 0.8rem; font-size: 1.2rem; color: #d2cdc1; }
+.affiliation a { color: inherit; text-decoration-color: rgba(210, 205, 193, 0.4); }
+.profiles { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-family: var(--mono); font-size: 0.8rem; }
+.profiles a { color: #f1eee6; text-decoration-color: rgba(241, 238, 230, 0.35); }
+.profiles a:hover { color: var(--signal); }
+
+/* The portrait dissolves into the bits around it */
+.portrait {
+  position: relative;
+  order: 2;
+  width: 170px;
+  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 46%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 58% 62% at 50% 46%, #000 55%, transparent 100%);
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--night);
+  border-top: 1px solid #2a2823;
+  padding: 0 var(--gutter);
+  display: flex;
+  gap: 0 1.9rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.menu a {
+  color: #a8a397;
+  text-decoration: none;
+  padding: 0.9rem 0 0.8rem;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.menu a:hover { color: #f1eee6; }
+.menu a[aria-current] { color: #f1eee6; border-bottom-color: var(--signal); }
+
+/* ---------- Content ---------- */
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+h2 {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  margin: 4.4rem 0 1.4rem;
+}
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin: 2.6rem 0 1rem;
+}
+main p { margin: 0 0 1.05rem; }
+
+.news li { position: relative; padding: 0.3rem 0 0.3rem 4.8rem; }
+.news time { position: absolute; left: 0; top: 0.62rem; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+
+/* ---------- Publications ---------- */
+.pub-search {
+  position: sticky;
+  top: var(--menu-height);
+  z-index: 5;
+  background: var(--paper);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0 0.6rem;
+}
+.pub-search input {
+  flex: 1;
+  font-size: 1.15rem;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+}
+.pub-search input::placeholder { color: #9b978d; font-style: italic; }
+.pub-search output { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+.pubs li { position: relative; margin: 0 0 1.4rem; display: flex; flex-direction: column; }
+.pubs li[id]::before {
+  content: attr(id);
+  position: absolute;
+  right: calc(100% + 1.3rem);
+  top: 0.38rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: #9a968c;
+  white-space: nowrap;
+}
+.pubs li:target::before { color: var(--night); background: var(--signal); padding: 0 0.3rem; }
+.title { order: -1; font-weight: 600; font-size: 1.16rem; line-height: 1.35; }
+.authors { font-size: 1.02rem; color: var(--muted); }
+.venue { font-size: 1.02rem; }
+.venue em { font-style: italic; }
+.links { font-family: var(--mono); font-size: 0.76rem; margin-top: 0.2rem; display: flex; gap: 1rem; }
+.note { font-size: 0.96rem; color: var(--muted); margin-top: 0.2rem; font-style: italic; }
+h3[id] { scroll-margin-top: 7rem; }
+
+/* ---------- Students ---------- */
+.people li { margin: 0 0 1.1rem; display: flex; flex-direction: column; }
+.people .who { font-weight: 600; }
+.people .who a { color: var(--ink); text-decoration-color: rgba(28, 27, 24, 0.3); }
+.people .detail { color: #45433d; font-size: 1.08rem; }
+.people .links { order: 3; }
+.people .note { order: 4; }
+
+/* ---------- Teaching and CV ---------- */
+.timeline { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0.85rem 1.2rem; }
+.timeline dt { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 0.38rem; }
+.timeline dd b { font-weight: 600; }
+.timeline ul { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+.timeline li { margin: 0.1rem 0; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; align-items: start; }
+.contact p { margin: 0; }
+.contact .email { font-family: var(--mono); font-size: 0.95rem; }
+
+footer {
+  background: var(--night);
+  color: #a8a397;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 1.4rem var(--gutter);
+}
+footer p { margin: 0; }
+
+/* ---------- Medium and small screens ---------- */
+@media (max-width: 72rem) {
+  .masthead { grid-template-columns: 1fr; gap: 0.8rem; padding-top: 3rem; padding-right: var(--gutter); }
+  .portrait { order: -1; width: 130px; justify-self: start; margin-left: -0.8rem; }
+}
+@media (max-width: 58rem) {
+  .pubs li[id]::before { position: static; order: -2; margin-bottom: 0.1rem; }
+}
+@media (max-width: 40rem) {
+  body { font-size: 1.12rem; }
+  .masthead { min-height: 0; padding-top: 2rem; padding-bottom: 2rem; gap: 0.6rem; }
+  .portrait { width: 112px; margin-left: -0.6rem; }
+  .identity { padding: 1rem 1.2rem; margin-left: -1.2rem; }
+  .tape { --bit-size: 11px; }
+  .timeline { grid-template-columns: 1fr; gap: 0; }
+  .timeline dt { margin-top: 0.9rem; }
+  .contact { grid-template-columns: 1fr; }
+}
